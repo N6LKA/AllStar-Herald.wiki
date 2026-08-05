@@ -42,7 +42,7 @@ TailMessage:
   MinInterval: 300
   NetworkKeyupTrigger: false
   Rotation:
-    - /etc/asterisk/scripts/asl3-herald/announcements/tail1.wav
+    - /etc/asterisk/scripts/asl3-herald/announcements/tail-messages/tail1.wav
   SkywarnPlus:
     Enable: true
     WxTailFile: /var/lib/skywarnplus-ng/data/wx-tail.wav
@@ -51,14 +51,16 @@ TailMessage:
 Scheduled:
   - Name: "ARRL Audio News"
     Cron: "30 7 * * 6"           # Saturdays at 7:30 AM
-    File: /etc/asterisk/scripts/asl3-herald/announcements/arrl-news.wav
+    File: /etc/asterisk/scripts/asl3-herald/announcements/scheduled/arrl-news.wav
     Enabled: true
 
   - Name: "Second Saturday Breakfast Net"
     Cron: "0 8 8-14 * 6"         # 2nd Saturday (DOM 8-14, DOW 6) at 8:00 AM
-    File: /etc/asterisk/scripts/asl3-herald/announcements/breakfast-net.wav
+    File: /etc/asterisk/scripts/asl3-herald/announcements/scheduled/breakfast-net.wav
     Enabled: true
 ```
+
+Tail Messages and Scheduled Announcements each store their audio in their own subdirectory under `announcements/` (`tail-messages/` and `scheduled/`) — this keeps the two from ever colliding on a filename just because an entry in each happens to share a name. Entries created before this existed still work fine from wherever they already are; editing an entry (even without changing anything) moves it into the correct subdirectory automatically.
 
 ## Files
 
@@ -70,7 +72,8 @@ Scheduled:
 | `/etc/asterisk/scripts/asl3-herald/asl3-herald.conf` | Configuration file |
 | `/etc/asterisk/scripts/asl3-herald/asl3-herald.state` | Runtime state (rotation index, last played time, playback history) |
 | `/etc/asterisk/scripts/asl3-herald/asl3-herald-disabled` | Disable flag (presence disables tail messages) |
-| `/etc/asterisk/scripts/asl3-herald/announcements/` | Announcement WAV files |
+| `/etc/asterisk/scripts/asl3-herald/announcements/tail-messages/` | Tail Message announcement WAV files |
+| `/etc/asterisk/scripts/asl3-herald/announcements/scheduled/` | Scheduled Announcement WAV files |
 | `/etc/systemd/system/asl3-herald.service` | systemd service unit |
 | `/var/www/html/asl3-herald/` | Shared UI fragment/JS and JSON API (PHP) |
 | `/var/www/html/asl3-herald/img/` | Logo assets (icon + banner), used by the Allmon3/Supermon page headers |

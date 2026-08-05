@@ -82,7 +82,7 @@ TailMessage:
   MinInterval: 300
   NetworkKeyupTrigger: false
   Rotation:
-    - /etc/asterisk/scripts/asl3-herald/announcements/tail1.wav
+    - /etc/asterisk/scripts/asl3-herald/announcements/tail-messages/tail1.wav
   SkywarnPlus:
     Enable: true
     WxTailFile: /var/lib/skywarnplus-ng/data/wx-tail.wav
