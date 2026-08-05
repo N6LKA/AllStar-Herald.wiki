@@ -4,7 +4,7 @@ Config file: `/etc/asterisk/scripts/asl3-herald/asl3-herald.conf`
 
 | Setting | Default | Description |
 |---|---|---|
-| `Node` | _(required)_ | Your ASL3 node number |
+| `Node` | _(required)_ | Your AllStarLink node number |
 | `Debug` | `false` | Enable verbose debug logging |
 | `TailMessage.Enable` | `true` | Enable/disable tail message function |
 | `TailMessage.MinInterval` | `300` | Minimum seconds between tail messages |
