@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 - [Getting Started](Getting-Started)
+- [Standalone Web UI](Standalone-Web-UI)
 - [Tail Messages](Tail-Messages)
 - [Scheduled Announcements](Scheduled-Announcements)
 - [Time & Weather Announcements](Time-and-Weather-Announcements)

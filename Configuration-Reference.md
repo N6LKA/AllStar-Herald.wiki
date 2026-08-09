@@ -71,6 +71,7 @@ Tail Messages and Scheduled Announcements each store their audio in their own su
 | `/usr/local/bin/herald` | Management command |
 | `/etc/asterisk/scripts/herald/herald.conf` | Configuration file |
 | `/etc/asterisk/scripts/herald/herald.state` | Runtime state (rotation index, last played time, playback history) |
+| `/etc/asterisk/scripts/herald/auth.json` | Standalone web UI login (username + bcrypt password hash) - see [Standalone Web UI](Standalone-Web-UI) |
 | `/etc/asterisk/scripts/herald/herald-disabled` | Disable flag (presence disables tail messages) |
 | `/etc/asterisk/scripts/herald/announcements/tail-messages/` | Tail Message announcement WAV files |
 | `/etc/asterisk/scripts/herald/announcements/scheduled/` | Scheduled Announcement WAV files |
