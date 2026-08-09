@@ -36,3 +36,9 @@ curl -fsSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/N6LKA/
 ```
 
 This bypasses the broken tarball-extraction step entirely and installs 1.26.0 directly. After that one-time manual run, the in-app Update button works normally again — this only affects crossing this specific version boundary.
+
+**Also check for stale references to the old `asl3-herald` paths in places install.sh doesn't manage:**
+
+- **`idrecording` in `rpt.conf`**, if you've set up the [Node ID Generator](Node-ID-Generator) — this line is entirely your own manual edit to Asterisk's own config, so it's never touched by install.sh. If it still reads `/etc/asterisk/scripts/asl3-herald/node-id/node-id`, update it to `/etc/asterisk/scripts/herald/node-id/node-id` and run `sudo asterisk -rx "rpt reload"` (or restart Asterisk if that doesn't pick it up).
+- **[ASL3-SkywarnPlus-NG-Bridge](https://github.com/N6LKA/ASL3-SkywarnPlus-NG-Bridge)**, if you use it for a weather panel on Allmon3/Supermon — its `Weather.JsonPath` needs to point at Herald's new `weather.json` location. Fixed automatically if you update the bridge itself (1.26.0+ of the bridge migrates this the same way Herald's own installer does); otherwise edit `/etc/asl3-swp-ng-bridge/config.yaml` by hand and re-run the bridge once.
+- Any other script or program you've pointed at a Herald-managed file (announcement WAVs, `weather.json`, etc.) using its old `/etc/asterisk/scripts/asl3-herald/...` path will need the same one-time path update — Herald's own migration only rewrites what it manages directly (its own config and integration links), not third-party references to it.
