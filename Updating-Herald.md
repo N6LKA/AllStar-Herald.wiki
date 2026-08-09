@@ -18,7 +18,7 @@ A brief service restart (a few seconds) happens as part of any update — expect
 Same commands `install.sh` itself uses, if you'd rather update over SSH:
 
 ```bash
-curl -fsSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/N6LKA/ASL3-Herald/main/install.sh | sudo bash
+curl -fsSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/N6LKA/AllStar-Herald/main/install.sh | sudo bash
 ```
 
 See [Getting Started](Getting-Started) for what the installer does — running it again over an existing install is how both the web UI's Update button and a manual update work under the hood.

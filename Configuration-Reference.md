@@ -1,6 +1,6 @@
 # Configuration Reference
 
-Config file: `/etc/asterisk/scripts/asl3-herald/asl3-herald.conf`
+Config file: `/etc/asterisk/scripts/herald/herald.conf`
 
 | Setting | Default | Description |
 |---|---|---|
@@ -29,7 +29,7 @@ Config file: `/etc/asterisk/scripts/asl3-herald/asl3-herald.conf`
 | `Scheduled[].Enabled` | `true` | Set to `false` to disable an entry without removing it; re-enable with `herald toggle-schedule <name>` or the web UI |
 | `Scheduled[].Speed` | `1.0` | TTS speech-speed multiplier, `0.5`-`2.0` (ignored on file-uploaded entries) |
 
-**AMI credentials** are never stored in `asl3-herald.conf`. The daemon reads them automatically at startup and on every config reload from `/etc/allmon3/allmon3.ini` (Allmon3 users) or `/etc/asterisk/manager.conf` (Supermon and other frontends). If neither file yields usable credentials, herald falls back to the legacy CLI kerchunk counter (local RF unkeys only).
+**AMI credentials** are never stored in `herald.conf`. The daemon reads them automatically at startup and on every config reload from `/etc/allmon3/allmon3.ini` (Allmon3 users) or `/etc/asterisk/manager.conf` (Supermon and other frontends). If neither file yields usable credentials, herald falls back to the legacy CLI kerchunk counter (local RF unkeys only).
 
 ## Example Config
 
@@ -42,7 +42,7 @@ TailMessage:
   MinInterval: 300
   NetworkKeyupTrigger: false
   Rotation:
-    - /etc/asterisk/scripts/asl3-herald/announcements/tail-messages/tail1.wav
+    - /etc/asterisk/scripts/herald/announcements/tail-messages/tail1.wav
   SkywarnPlus:
     Enable: true
     WxTailFile: /var/lib/skywarnplus-ng/data/wx-tail.wav
@@ -51,12 +51,12 @@ TailMessage:
 Scheduled:
   - Name: "ARRL Audio News"
     Cron: "30 7 * * 6"           # Saturdays at 7:30 AM
-    File: /etc/asterisk/scripts/asl3-herald/announcements/scheduled/arrl-news.wav
+    File: /etc/asterisk/scripts/herald/announcements/scheduled/arrl-news.wav
     Enabled: true
 
   - Name: "Second Saturday Breakfast Net"
     Cron: "0 8 8-14 * 6"         # 2nd Saturday (DOM 8-14, DOW 6) at 8:00 AM
-    File: /etc/asterisk/scripts/asl3-herald/announcements/scheduled/breakfast-net.wav
+    File: /etc/asterisk/scripts/herald/announcements/scheduled/breakfast-net.wav
     Enabled: true
 ```
 
@@ -66,20 +66,20 @@ Tail Messages and Scheduled Announcements each store their audio in their own su
 
 | Path | Description |
 |---|---|
-| `/usr/local/bin/asl3-herald/asl3-herald.py` | Main daemon (also exposes CLI subcommands used by `herald`) |
-| `/usr/local/bin/asl3-herald/version.txt` | Version file |
+| `/etc/asterisk/scripts/herald/herald.py` | Main daemon (also exposes CLI subcommands used by `herald`) |
+| `/etc/asterisk/scripts/herald/version.txt` | Version file |
 | `/usr/local/bin/herald` | Management command |
-| `/etc/asterisk/scripts/asl3-herald/asl3-herald.conf` | Configuration file |
-| `/etc/asterisk/scripts/asl3-herald/asl3-herald.state` | Runtime state (rotation index, last played time, playback history) |
-| `/etc/asterisk/scripts/asl3-herald/asl3-herald-disabled` | Disable flag (presence disables tail messages) |
-| `/etc/asterisk/scripts/asl3-herald/announcements/tail-messages/` | Tail Message announcement WAV files |
-| `/etc/asterisk/scripts/asl3-herald/announcements/scheduled/` | Scheduled Announcement WAV files |
-| `/etc/systemd/system/asl3-herald.service` | systemd service unit |
-| `/var/www/html/asl3-herald/` | Shared UI fragment/JS and JSON API (PHP) |
-| `/var/www/html/asl3-herald/img/` | Logo assets (icon + banner), used by the Allmon3/Supermon page headers |
-| `/usr/share/allmon3/asl3-herald.html` | Allmon3 entry point (installed alongside Allmon3's own `index.html`) |
-| `/var/www/html/supermon/asl3-herald.php` | Supermon entry point (installed alongside Supermon's own `index.php`) |
+| `/etc/asterisk/scripts/herald/herald.conf` | Configuration file |
+| `/etc/asterisk/scripts/herald/herald.state` | Runtime state (rotation index, last played time, playback history) |
+| `/etc/asterisk/scripts/herald/herald-disabled` | Disable flag (presence disables tail messages) |
+| `/etc/asterisk/scripts/herald/announcements/tail-messages/` | Tail Message announcement WAV files |
+| `/etc/asterisk/scripts/herald/announcements/scheduled/` | Scheduled Announcement WAV files |
+| `/etc/systemd/system/herald.service` | systemd service unit |
+| `/var/www/html/herald/` | Shared UI fragment/JS and JSON API (PHP) |
+| `/var/www/html/herald/img/` | Logo assets (icon + banner), used by the Allmon3/Supermon page headers |
+| `/usr/share/allmon3/herald.html` | Allmon3 entry point (installed alongside Allmon3's own `index.html`) |
+| `/var/www/html/supermon/herald.php` | Supermon entry point (installed alongside Supermon's own `index.php`) |
 | `install.sh` / `uninstall.sh` (repo root) | Installer / uninstaller — not installed on the node itself |
-| `/etc/sudoers.d/asl3-herald-web` | Narrow passwordless sudo rule for `www-data` to run `herald` |
+| `/etc/sudoers.d/herald-web` | Narrow passwordless sudo rule for `www-data` to run `herald` |
 | `/opt/piper/` | Piper TTS binary |
 | `/var/lib/piper-tts/` | Piper voice models (shared with SkywarnPlus-NG / asl3-tts) |

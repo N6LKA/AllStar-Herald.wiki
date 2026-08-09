@@ -12,4 +12,4 @@
 - [Configuration Reference](Configuration-Reference)
 
 ---
-[README](https://github.com/N6LKA/ASL3-Herald#readme)
+[README](https://github.com/N6LKA/AllStar-Herald#readme)

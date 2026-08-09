@@ -19,7 +19,7 @@ Entries can be edited in place (name, text, voice, schedule, speed) via `herald 
 
 ## How It Works
 
-`asl3-herald` uses the AMI (loopback, no internet involved) for real-time unkey detection, polling XStat every 0.5 seconds and watching for the `RPT_RXKEYED` variable to transition from 1 to 0 — this fires at the actual unkey, before the courtesy tone. When `NetworkKeyupTrigger` is enabled, it also polls SawStat and fires on any connected node's PTT transitioning 1 to 0. If AMI credentials aren't available, the daemon falls back to polling the `rpt stats` kerchunk counter (local RF unkeys only, fires after the courtesy tone).
+`herald` uses the AMI (loopback, no internet involved) for real-time unkey detection, polling XStat every 0.5 seconds and watching for the `RPT_RXKEYED` variable to transition from 1 to 0 — this fires at the actual unkey, before the courtesy tone. When `NetworkKeyupTrigger` is enabled, it also polls SawStat and fires on any connected node's PTT transitioning 1 to 0. If AMI credentials aren't available, the daemon falls back to polling the `rpt stats` kerchunk counter (local RF unkeys only, fires after the courtesy tone).
 
 When an unkey is detected, the daemon checks in priority order:
 
@@ -82,7 +82,7 @@ TailMessage:
   MinInterval: 300
   NetworkKeyupTrigger: false
   Rotation:
-    - /etc/asterisk/scripts/asl3-herald/announcements/tail-messages/tail1.wav
+    - /etc/asterisk/scripts/herald/announcements/tail-messages/tail1.wav
   SkywarnPlus:
     Enable: true
     WxTailFile: /var/lib/skywarnplus-ng/data/wx-tail.wav

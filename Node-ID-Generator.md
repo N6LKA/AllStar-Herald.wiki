@@ -10,7 +10,7 @@ So AllStar knows to use this file:
 
 1. Open your node's `rpt.conf` and add (or change) this line:
    ```
-   idrecording = /etc/asterisk/scripts/asl3-herald/node-id/node-id
+   idrecording = /etc/asterisk/scripts/herald/node-id/node-id
    ```
 2. Apply the change by running this command once:
    ```bash
