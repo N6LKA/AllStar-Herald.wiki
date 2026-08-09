@@ -1,5 +1,7 @@
 # Updating Herald
 
+> ⚠️ **On a version before 1.26.0?** The in-app Update button won't get you past this one version boundary — see [Upgrading from before 1.26.0](#upgrading-from-before-1260) below before you try it.
+
 The installed version is shown in the web UI's Global Settings tab, with a **Check for Updates** button that compares it against the latest `main` release on GitHub. Herald also checks automatically once a day in the background; if a newer release is available, an "Update available" badge appears in the header — clicking it jumps to the Global Settings tab.
 
 An **Update Herald** button runs the actual update without needing to SSH in:
@@ -22,3 +24,15 @@ curl -fsSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/N6LKA/
 ```
 
 See [Getting Started](Getting-Started) for what the installer does — running it again over an existing install is how both the web UI's Update button and a manual update work under the hood.
+
+## Upgrading from before 1.26.0
+
+1.26.0 renamed the GitHub repo from `ASL3-Herald` to `AllStar-Herald` (issue #47) and scrubbed the old `asl3-herald` naming out of every path/file. GitHub redirects the old repo URL automatically, but its archive/tarball download always names the extracted folder after the *current* repo name — even when requested through the old URL. Any install older than 1.26.0 has the *old* folder name (`ASL3-Herald-main`) hardcoded into its self-update step, so that step can't find `install.sh` inside the downloaded tarball. The update silently does nothing, and the Update button (or the daily background check) leaves you on your old version with no clear error.
+
+**This can't be fixed by clicking Update** — the broken logic is baked into the code that's already running on your system. One-time fix, run manually over SSH:
+
+```bash
+curl -fsSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/N6LKA/AllStar-Herald/main/install.sh | sudo bash
+```
+
+This bypasses the broken tarball-extraction step entirely and installs 1.26.0 directly. After that one-time manual run, the in-app Update button works normally again — this only affects crossing this specific version boundary.
