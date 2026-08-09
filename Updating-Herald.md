@@ -1,6 +1,6 @@
 # Updating Herald
 
-> ⚠️ **On a version before 1.26.0?** The in-app Update button won't get you past this one version boundary — see [Upgrading from before 1.26.0](#upgrading-from-before-1260) below before you try it.
+> ⚠️ **On a version before 1.26.0?** The in-app Update button won't get you past this one version boundary — see [Upgrading from before 1.26.0](#upgrading-from-before-1260) below, or the full consolidated checklist: [Upgrading past 1.26.0 — read this if anything broke](https://github.com/N6LKA/AllStar-Herald/discussions/52).
 
 The installed version is shown in the web UI's Global Settings tab, with a **Check for Updates** button that compares it against the latest `main` release on GitHub. Herald also checks automatically once a day in the background; if a newer release is available, an "Update available" badge appears in the header — clicking it jumps to the Global Settings tab.
 
