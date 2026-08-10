@@ -15,6 +15,14 @@ An **Update Herald** button runs the actual update without needing to SSH in:
 
 A brief service restart (a few seconds) happens as part of any update — expected, not an error.
 
+## If the button says a manual update is required
+
+Herald checks GitHub for a small `update-notice.json` file every time it checks for updates (same schedule as the version check above). If a future release ever breaks the Update button itself the way the 1.26.0 rename once did — see [Upgrading from before 1.26.0](#upgrading-from-before-1260) below — this is how it warns you *before* you click a button that would otherwise silently do nothing: a red warning appears with specific instructions, and the **Update Herald** button is disabled (both in the browser and on the daemon's own side, so a stale cached page can't bypass it either).
+
+This also fails **closed**, not open: if Herald can't reach or parse that file at all — including if the GitHub API path itself ever stops resolving, the exact failure mode a repo rename would cause — it assumes a manual update may be needed rather than silently assuming everything's fine. You'll see a generic version of the warning pointing at the manual install command in that case, even without a specific notice being set. This can also show up briefly on an ordinary network hiccup; clicking **Check for Updates** again once connectivity is back clears it.
+
+*(Maintainer note: to warn users of an upcoming breaking change to the update mechanism itself, edit `update-notice.json` at the repo root — `{"manual_update_required_below": "1.30.0", "message": "..."}` — as part of or just before the release that introduces the break. Reset both fields to `null` once the affected version range has aged out.)*
+
 ## Manual / CLI Update
 
 Same commands `install.sh` itself uses, if you'd rather update over SSH:
