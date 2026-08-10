@@ -2,12 +2,12 @@
 
 > ⚠️ **On a version before 1.26.0?** The in-app Update button won't get you past this one version boundary — see [Upgrading from before 1.26.0](#upgrading-from-before-1260) below, or the full consolidated checklist: [Upgrading past 1.26.0 — read this if anything broke](https://github.com/N6LKA/AllStar-Herald/discussions/52).
 
-The installed version is shown in the web UI's Global Settings tab, with a **Check for Updates** button that compares it against the latest `main` release on GitHub. Herald also checks automatically once a day in the background; if a newer release is available, an "Update available" badge appears in the header — clicking it jumps to the Global Settings tab.
+The installed version is shown in the web UI's Global Settings tab, with a **Check for Updates** button that compares it against the latest release on whichever branch is selected in the dropdown next to it — **Main** (the tested release channel, and the default on every page load) or **Develop** (beta testing, shows the same untested/incomplete-features warning as the README). Herald also checks automatically once a day in the background, always against `main` regardless of what's selected in the dropdown — the automatic check has no page open to read a selection from, and only a real release should ever trigger the "Update available" header badge. Clicking that badge jumps to the Global Settings tab.
 
-An **Update Herald** button runs the actual update without needing to SSH in:
+An **Update Herald** button runs the actual update without needing to SSH in, from whichever branch is currently selected in the same dropdown:
 
-- Always installs from `main`, never `develop` — the same tested release channel as a fresh install
-- Downloads and runs the same `install.sh` a manual update would
+- Defaults to `main` on every page load — the selection is never remembered across reloads, so leaving it on Develop and coming back later can't silently target the wrong branch next time
+- Downloads and runs the same `install.sh` a manual update would (with `--branch develop` automatically added when Develop is selected — the same flag the manual develop-install command below uses)
 - Restarts the service, and verifies it actually comes back up on the new version (a real post-restart health check — service active *and* version file matches — not just "the restart command didn't error") before reporting success
 - Runs in the background so the page doesn't hang waiting on it; a live progress panel shows each stage (backing up → downloading → installing → restarting → done)
 - The button is disabled server-side (not just in the browser) while an update is genuinely in flight, so a second click — or a second browser tab — can't start a duplicate update on top of it
