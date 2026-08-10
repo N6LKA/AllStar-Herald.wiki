@@ -28,11 +28,11 @@ This tarball form is used instead of the raw GitHub URL because `raw.githubuserc
 4. Installs the `herald` management command to `/usr/local/bin/herald`
 5. Creates an example config in the same `/etc/asterisk/scripts/herald/` directory (if no config exists)
 6. Installs and enables the `herald` systemd service, and starts it automatically
-7. Installs the web UI to `/var/www/html/herald/` — installs `apache2` + `php` first if neither Allmon3 nor Supermon is already present, then installs a dedicated page directly into Allmon3's and/or Supermon's own directory (with a sidebar/footer link to it) for whichever is detected
+7. Installs the web UI to `/var/www/html/herald/` — installs `apache2` + `php` first if neither Allmon3 nor Supermon is already present, then installs a dedicated page directly into Allmon3's and/or Supermon's own directory (with a sidebar/footer link to it) for whichever is detected, **and** a standalone version at `http://<node-ip>/herald/` with its own login, reachable either way
 
 ### After installation
 
-1. Edit the config: `sudo nano /etc/asterisk/scripts/herald/herald.conf` — see [Configuration Reference](Configuration-Reference) for every field
+1. Log into the web UI at `http://<node-ip>/herald/` (shown at the end of the install output) — **username `admin`, password `admin`** — and do your initial setup from there (Node number, Tail Messages, etc.). Change the default password on the Global Settings tab under **Login Settings** before exposing this beyond your own LAN — see [Standalone Web UI](Standalone-Web-UI). Prefer editing the config file directly? `sudo nano /etc/asterisk/scripts/herald/herald.conf` — see [Configuration Reference](Configuration-Reference) for every field
 2. Check it's running: `herald status`
 
 ## Uninstalling
