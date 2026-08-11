@@ -6,6 +6,7 @@ Config file: `/etc/asterisk/scripts/herald/herald.conf`
 |---|---|---|
 | `Node` | _(required)_ | Your AllStarLink node number |
 | `Debug` | `false` | Enable verbose debug logging |
+| `KeyupLeadInMs` | `500` | Global silent pause (milliseconds) played before every announcement — Tail Messages, Scheduled, Time & Weather, Node ID, everything — so the transmitter and downstream radios have time to key up and settle before the real audio starts. Set to `0` to disable |
 | `TailMessage.Enable` | `true` | Enable/disable tail message function |
 | `TailMessage.MinInterval` | `300` | Minimum seconds between tail messages |
 | `TailMessage.NetworkKeyupTrigger` | `false` | When enabled, tail messages also fire after a connected AllStar node unkeys (not just local RF); requires AMI |
@@ -15,6 +16,7 @@ Config file: `/etc/asterisk/scripts/herald/herald.conf`
 | `TailMessage.Rotation[].Node` | _(daemon's `Node`)_ | Optional: target a specific node number for this entry (multinodes= setups) |
 | `TailMessage.Rotation[].Enabled` | `true` | Set to `false` to disable an entry without removing it; re-enable with `herald toggle-rotation <name>` or the web UI |
 | `TailMessage.Rotation[].Speed` | `1.0` | TTS speech-speed multiplier, `0.5`-`2.0` (ignored on file-uploaded entries; takes effect the next time the entry's audio is (re)generated) |
+| `TailMessage.Rotation[].Weight` | `1` | How many times more often than a `Weight: 1` entry this one plays, `1`-`10`. Weighted entries are interleaved across the rotation cycle (never played back-to-back just because of a high weight) |
 | `TailMessage.SkywarnPlus.Enable` | `true` | Enable SkywarnPlus WX tail integration |
 | `TailMessage.SkywarnPlus.WxTailFile` | `/var/lib/skywarnplus-ng/data/wx-tail.wav` | Path to the WX tail WAV — matches SkywarnPlus-NG's own default; set to `/tmp/SkywarnPlus/wx-tail.wav` for the classic fork |
 | `TailMessage.SkywarnPlus.SilenceThreshold` | `5000` | File size (bytes) to distinguish active alerts from silence |
@@ -28,6 +30,7 @@ Config file: `/etc/asterisk/scripts/herald/herald.conf`
 | `Scheduled[].Node` | _(daemon's `Node`)_ | Optional: target a specific node number for this entry (multinodes= setups) |
 | `Scheduled[].Enabled` | `true` | Set to `false` to disable an entry without removing it; re-enable with `herald toggle-schedule <name>` or the web UI |
 | `Scheduled[].Speed` | `1.0` | TTS speech-speed multiplier, `0.5`-`2.0` (ignored on file-uploaded entries) |
+| `TimeWeather.PlayWxAlertAfterAnnounce` | `false` | If a SkywarnPlus/-NG alert is active, force-play it immediately after every scheduled Time & Weather announcement finishes, independent of repeater activity. The Tail Message system holds off during and right after so the alert doesn't play twice. See [Time & Weather Announcements](Time-and-Weather-Announcements) for the rest of that section's settings |
 
 **AMI credentials** are never stored in `herald.conf`. The daemon reads them automatically at startup and on every config reload from `/etc/allmon3/allmon3.ini` (Allmon3 users) or `/etc/asterisk/manager.conf` (Supermon and other frontends). If neither file yields usable credentials, herald falls back to the legacy CLI kerchunk counter (local RF unkeys only).
 
@@ -36,6 +39,7 @@ Config file: `/etc/asterisk/scripts/herald/herald.conf`
 ```yaml
 Node: "YOUR_NODE_NUMBER"
 Debug: false
+KeyupLeadInMs: 500
 
 TailMessage:
   Enable: true

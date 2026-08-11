@@ -16,6 +16,10 @@ A rotation or scheduled entry whose WAV file no longer exists on disk is flagged
 
 Herald reads AMI credentials automatically from `/etc/allmon3/allmon3.ini` (Allmon3) or `/etc/asterisk/manager.conf` (Supermon / other frontends) on startup and on every config reload — no credentials belong in `herald.conf` itself. If neither file yields usable credentials, Herald falls back to polling the `rpt stats` kerchunk counter instead, which only catches local RF unkeys (not network keyups) and fires after the courtesy tone rather than at the actual unkey. If tail messages feel "late" or network-triggered announcements aren't firing, that fallback is the most likely cause — double-check the AMI credentials file Herald should be reading from.
 
+## Clipped audio at the start of an announcement
+
+If the first word or two of announcements are getting cut off, the transmitter (and downstream radios) likely doesn't have enough time to key up and settle before Herald starts feeding audio. Set `KeyupLeadInMs` (Global Settings tab, or `herald update-settings --keyup-leadin-ms <n>`) to a short pause in milliseconds — `500` (the default) is half a second, `1000` is a full second. It applies to every announcement type (Tail Messages, Scheduled, Time & Weather, Node ID). Set to `0` to disable it entirely.
+
 ## Web UI
 
 - The Allmon3/Supermon page not showing up, or a blank/unstyled page, usually means Apache/PHP isn't installed or enabled the way `install.sh` expects — see [Getting Started](Getting-Started) for what a normal install does.

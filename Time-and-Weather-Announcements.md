@@ -25,4 +25,17 @@ In **Custom Templates mode**, the daemon computes when the schedule will next fi
 
 There is no dedicated Time & Weather weather provider for reading a classic SkywarnPlus install's already-fetched data — use a `TimeWeather.Weather.Provider` directly if you want weather announcements independent of your SkywarnPlus setup. See [Tail Messages → SkywarnPlus Integration](Tail-Messages#skywarnplus-integration) for how the WX tail-message alert itself works.
 
+### Play WX Alert After Announcement
+
+By default, a SkywarnPlus/-NG alert only plays reactively, through the Tail Message system, when someone actually keys up the repeater (see [Tail Messages](Tail-Messages)) — if the repeater sits quiet, an active alert can go unannounced. Turning on `TimeWeather.PlayWxAlertAfterAnnounce` closes that gap: once a scheduled Time & Weather announcement finishes, Herald checks for an active alert and, if there is one, plays it immediately afterward — independent of repeater activity.
+
+```yaml
+TimeWeather:
+  PlayWxAlertAfterAnnounce: true
+```
+
+- Scoped to the real hourly (or however-often-configured) scheduled occurrence only — a DTMF-triggered or Test playback of Time & Weather never forces an alert to play.
+- The Tail Message system automatically holds off for the duration of the forced alert playback, so it never plays a second time right afterward off the same unkey.
+- Off by default — with it off, alert coverage relies entirely on the Tail Message system's normal unkey-triggered behavior (including `NetworkKeyupTrigger`, if enabled, which itself often ends up triggering after a Time & Weather or Scheduled announcement's own transmission).
+
 See [Configuration Reference](Configuration-Reference) for every field.

@@ -12,8 +12,9 @@ Unkey-triggered, reactive to node activity.
 - **Per-entry enable/disable** — disable individual rotation entries without removing them (`herald toggle-rotation <name>` or the web UI Status toggle); disabled entries are skipped during the unkey cycle
 - **Reorderable rotation** — move a rotation entry earlier/later in the cycle from the web UI or CLI, no remove-and-re-add needed
 - **Adjustable TTS speech speed** — a `0.5x`–`2.0x` slider per entry in the Add/Edit form, see [Voices & TTS Engines](Voices-and-TTS-Engines)
+- **Per-entry weighting** — give an entry a `Weight` from `1` to `10` so it plays more often than the others (e.g. a `Weight: 3` entry plays three times as often as a `Weight: 1` entry) without needing to add duplicate entries. Weighted entries are interleaved across the rotation cycle, not played back-to-back, so a high-weight entry never repeats several times in a row just because its turn came up.
 
-Entries can be edited in place (name, text, voice, schedule, speed) via `herald edit-rotation` or the web UI, instead of removing and re-adding.
+Entries can be edited in place (name, text, voice, schedule, speed, weight) via `herald edit-rotation` or the web UI, instead of removing and re-adding.
 
 **Node targeting for `multinodes=` setups:** any rotation entry can optionally carry a `Node` override, targeting a specific node number for playback instead of the daemon's own configured `Node`.
 
@@ -63,16 +64,16 @@ There is no dedicated Time & Weather weather provider for reading a classic Skyw
 
 | Command | Description |
 |---|---|
-| `sudo herald add "<text>" [--name <name>] [--voice <voice>] [--days daily\|d1,d2] [--time-start HH:MM] [--time-end HH:MM] [--node <n>]` | Generate TTS WAV and add to rotation |
-| `sudo herald add-file <path> [--name <name>] [--days daily\|d1,d2] [--time-start HH:MM] [--time-end HH:MM] [--node <n>]` | Copy an existing WAV into rotation |
-| `sudo herald edit-rotation <name> [--new-name <n>] [--text "<text>"] [--voice <v>] [--file <path>] [--days ...] [--time-start HH:MM] [--time-end HH:MM] [--node <n>]` | Edit an existing rotation entry in place |
+| `sudo herald add "<text>" [--name <name>] [--voice <voice>] [--weight <1-10>] [--days daily\|d1,d2] [--time-start HH:MM] [--time-end HH:MM] [--node <n>]` | Generate TTS WAV and add to rotation |
+| `sudo herald add-file <path> [--name <name>] [--weight <1-10>] [--days daily\|d1,d2] [--time-start HH:MM] [--time-end HH:MM] [--node <n>]` | Copy an existing WAV into rotation |
+| `sudo herald edit-rotation <name> [--new-name <n>] [--text "<text>"] [--voice <v>] [--weight <1-10>] [--file <path>] [--days ...] [--time-start HH:MM] [--time-end HH:MM] [--node <n>]` | Edit an existing rotation entry in place |
 | `sudo herald reorder-rotation <name> <up\|down>` | Move a rotation entry earlier/later in the cycle |
 | `sudo herald toggle-rotation <name>` | Enable or disable a rotation entry without removing it |
 | `herald list` | List rotation + scheduled announcements (flags entries with a missing file) |
 | `sudo herald remove <name>` | Remove a rotation entry |
 | `sudo herald play <name>` | Test-play an announcement on the node immediately (always local) |
 
-`--days`/`--time-start`/`--time-end` restrict a rotation entry to specific days-of-week and/or a time-of-day window; leave unset for an entry that's always eligible. `--node` targets a specific node number instead of the daemon's configured `Node`.
+`--days`/`--time-start`/`--time-end` restrict a rotation entry to specific days-of-week and/or a time-of-day window; leave unset for an entry that's always eligible. `--node` targets a specific node number instead of the daemon's configured `Node`. `--weight` (default `1`) controls how often this entry plays relative to the others, `1`-`10`.
 
 ## Example Config
 
